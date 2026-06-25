@@ -1,0 +1,10 @@
+import { ContactData } from "./contact-data.interface";
+import { LegalBasesData } from "./legal-bases-data.interface";
+import { PersonalData } from "./personal-data.interface";
+
+
+export interface RegisterData {
+  personal?: PersonalData;
+  contact?: ContactData;
+  legalBases?: LegalBasesData;
+}
