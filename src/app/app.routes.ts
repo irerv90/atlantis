@@ -22,6 +22,14 @@ export const routes: Routes = [
       },
     ]
   },
+  {
+    path: 'registration',
+    loadComponent: () => import('./pages/register/register.component').then(c => c.RegisterComponent)
+  },
+  {
+    path: 'success-registration',
+    loadComponent: () => import('./pages/success-registration/success-registration.component').then(c => c.SuccessRegistrationComponent)
+  },
 
   {
     path: '**',
