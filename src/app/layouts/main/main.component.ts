@@ -1,18 +1,24 @@
 import {Component} from '@angular/core';
-import {RouterOutlet} from "@angular/router";
+import {NavigationEnd, Router, RouterOutlet} from "@angular/router";
 import {TranslateModule} from "@ngx-translate/core";
-import {BreadcrumbComponent} from "../../components/breadcrumb/breadcrumb.component";
+import { filter } from 'rxjs';
+
 @Component({
     selector: 'app-main',
     imports: [
         RouterOutlet,
         TranslateModule,
-        BreadcrumbComponent,
     ],
     templateUrl: './main.component.html',
     styleUrls: ['./main.component.scss']
 })
 export class MainComponent{
+
+    isRegister = false;
+
+    constructor(private router: Router) {
+        this.isRegister = this.router.url === '/es/registration';
+    }
   // private _authService: AuthService = inject(AuthService);
   // private _rolesService: RolesService = inject(RolesService);
 

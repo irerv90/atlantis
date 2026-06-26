@@ -20,12 +20,13 @@ export const routes: Routes = [
         },
         loadComponent: () => import('./pages/design-system/design-system.component').then(c => c.DesignSystemComponent)
       },
+      {
+        path: 'registration',
+        loadComponent: () => import('./pages/register/register.component').then(c => c.RegisterComponent)
+      },
     ]
   },
-  {
-    path: 'registration',
-    loadComponent: () => import('./pages/register/register.component').then(c => c.RegisterComponent)
-  },
+  
   {
     path: 'success-registration',
     loadComponent: () => import('./pages/success-registration/success-registration.component').then(c => c.SuccessRegistrationComponent)

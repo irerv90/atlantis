@@ -1,25 +1,44 @@
-
-<header>
-    <section class="menu bg-corporate-normal text-neutral-light py-4">
-        <div class="container">
-            <div class="d-flex align-items-center justify-content-between">
-                <img class="logo" src="../assets/img/atlantis-logo-white.png" alt="Logo" width="240" />
-                <div class="d-flex align-items-center justify-content-end gap-8">
-                    <div class="menu">
-                        Menú
-                    </div>
-                    <div class="user-logged">
-                        Logged user
-                    </div>
+<main class="vh-100">
+    <header>
+    <section class="nav bg-corporate-normal text-neutral-light py-4">
+        <div class="container align-items-center">
+            <div class="d-flex align-items-center h-100">
+                <img class="logo d-none d-md-block ms-6" src="../assets/img/atlantis-logo-white.png" alt="Logo" width="240" />
+                @if (isRegister) {
+                <div class="d-flex gap-6 align-items-center ms-auto h-100">
+                    <span>Ayuda</span>
+                    <div class="vr h-100"></div>
+                    <span><i class="fa-solid fa-angle-left fa-sm me-3" style="color: rgb(255, 255, 255);"></i> Volver a inicio</span>
+                </div>
+                }
+                <div class="d-flex justify-content-end w-100 d-md-none me-5">
+                    <i class="fa-solid fa-bars" style="color: rgb(255, 255, 255);"></i>
                 </div>
             </div>
         </div>
     </section>
-    <section class="container my-5"><app-breadcrumb /></section>
+    <!--<section class="container my-5"><app-breadcrumb /></section>-->
 </header>
 
 <section class="container">
     <router-outlet />
 </section>
 
-<footer></footer>
+<footer class="bg-neutral-light fixed-bottom d-flex justify-content-center border-top">
+    <section class="d-flex flex-column flex-md-row col-9 justify-content-between">
+        <ul class="legal-bases d-flex flex-column flex-md-row gap-4 color-informative-normal gap-4 pt-5 ps-5">
+            <li><a href="#">Aviso legal</a></li>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Política de cookies</a></li>
+            <li><a href="#">Accesibilidad</a></li>
+        </ul>
+        <ul class="social-media d-flex gap-4 pt-5 ps-5 align-items-center">
+            <li><a href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" style="color: rgb(16, 6, 159);"></i></a></li>
+            <li><a href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" style="color: rgb(16, 6, 159);"></i></a></li>
+            <li><a href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" style="color: rgb(16, 6, 159);"></i></a></li>
+        </ul>
+    </section>
+    
+</footer>
+</main>
+
