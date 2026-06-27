@@ -1,4 +1,4 @@
 export interface LegalBasesData {
-    legalbases: boolean;
+    legalBases: boolean;
     privacyPolicy: boolean;
 }

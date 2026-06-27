@@ -1,5 +1,5 @@
 export interface ContactData {
     email: string;
-    phonePrefix: string;
-    phoneNumber: string;
+    prefix: string;
+    phone: string;
 }

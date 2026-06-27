@@ -3,20 +3,41 @@
     <h2 class="m-0">Datos de contacto</h2>
     <p class="text-neutral-hover m-0">Introduce tus datos de contacto. Te enviaremos un mensaje para confirmar tu correo electrónico</p>
     <div app-input [form]="contactDataForm" [control]="'email'" [type]="'email'" [label]="'Correo electrónico'"></div>
-    @if (contactDataForm.get('email')?.touched && contactDataForm.get('email')?.invalid ) {
+    @if (contactDataForm.get('email')?.touched && contactDataForm.get('email')?.hasError('required') ) {
     <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
         <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
         <span>Campo requerido</span>
+    </div>  
+    }
+
+    @if (contactDataForm.get('email')?.touched && contactDataForm.get('email')?.hasError('email') ) {
+    <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
+        <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
+        <span>Formato de correo inválido</span>
     </div>  
     }
     <div class="d-flex gap-4">
         <div class="col-2" app-input [form]="contactDataForm" [control]="'prefix'" [type]="'text'" [label]="'Prefijo'" [max]="'3'" [placeholder]="'+34'" ></div>
         <div class="w-100"app-input [form]="contactDataForm" [control]="'phone'" [type]="'text'" [label]="'Teléfono móvil'"></div>
     </div>
-    @if (contactDataForm.get('phone')?.touched && contactDataForm.get('phone')?.invalid || contactDataForm.get('prefix')?.touched && contactDataForm.get('prefix')?.invalid ) {
+    @if (contactDataForm.get('phone')?.touched && contactDataForm.get('phone')?.hasError('required') || contactDataForm.get('prefix')?.touched && contactDataForm.get('prefix')?.hasError('required') ) {
     <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
         <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
-        <span>Campo requerido</span>
+        <span>Campos requeridos</span>
+    </div>  
+    }
+
+    @if (contactDataForm.get('phone')?.touched && contactDataForm.get('phone')?.hasError('pattern') ) {
+    <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
+        <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
+        <span>Formato de teléfono inválido</span>
+    </div>  
+    }
+
+    @if (contactDataForm.get('prefix')?.touched && contactDataForm.get('prefix')?.hasError('pattern') ) {
+    <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
+        <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
+        <span>Formato de prefijo inválido</span>
     </div>  
     }
     <div app-button [text]="'Continuar a bases legales'" [size]="'normal'" (click)="continue()"></div>

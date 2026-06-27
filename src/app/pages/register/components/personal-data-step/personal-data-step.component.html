@@ -3,14 +3,14 @@
     <h2 class="m-0">Datos personales</h2>
     <p class="text-neutral-hover m-0">Introduce tus datos de identificación. No te llevará más de un minuto</p>
     <div app-input [form]="personalDataForm" [control]="'name'" [type]="'text'" [label]="'Nombre'"></div>
-    @if (personalDataForm.get('name')?.touched && personalDataForm.get('name')?.invalid ) {
+    @if (personalDataForm.get('name')?.touched && personalDataForm.get('name')?.hasError('required') ) {
     <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
         <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
         <span>Campo requerido</span>
     </div>  
     }
     <div app-input [form]="personalDataForm" [control]="'surname'" [type]="'text'" [label]="'Apellidos'"></div>
-    @if (personalDataForm.get('surname')?.touched && personalDataForm.get('surname')?.invalid ) {
+    @if (personalDataForm.get('surname')?.touched && personalDataForm.get('surname')?.hasError('required') ) {
     <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
         <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
         <span>Campo requerido</span>

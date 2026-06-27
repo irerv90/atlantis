@@ -4,7 +4,7 @@ import { PersonalData } from "./personal-data.interface";
 
 
 export interface RegisterData {
-  personal?: PersonalData;
-  contact?: ContactData;
+  personalData?: PersonalData;
+  contactData?: ContactData;
   legalBases?: LegalBasesData;
 }

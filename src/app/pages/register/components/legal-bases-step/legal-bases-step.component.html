@@ -4,14 +4,8 @@
     <p class="text-neutral-hover m-0">Acepta los términos legales de la plataforma para completar el registro.</p>
    
     <div app-checkbox [form]="legalBasesForm" [control]="'legalBases'" [labelHTML]="'Acepto las <a href=&quot;/legalbases&quot;>bases legales</a>'" [description]="'Description in column'" [descriptionColumn]="true"></div>
-    @if (legalBasesForm.get('legalBases')?.touched && legalBasesForm.get('legalBases')?.invalid ) {
-    <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
-        <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
-        <span>Campo requerido</span>
-    </div>  
-    }
     <div app-checkbox [form]="legalBasesForm" [control]="'privacyPolicy'" [labelHTML]="'Acepto la <a href=&quot;/privacypolicy&quot;>política de privacidad</a>'" [description]="'Description in column'" [descriptionColumn]="true"></div>
-    @if ( legalBasesForm.get('privacyPolicy')?.touched && legalBasesForm.get('privacyPolicy')?.invalid ) {
+    @if (legalBasesForm.get('legalBases')?.touched && legalBasesForm.get('legalBases')?.hasError('required') || legalBasesForm.get('privacyPolicy')?.touched && legalBasesForm.get('privacyPolicy')?.hasError('required')) {
     <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
         <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
         <span>Campo requerido</span>

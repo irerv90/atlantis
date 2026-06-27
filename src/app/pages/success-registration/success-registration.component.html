@@ -1,1 +1,18 @@
-<p>success-registration works!</p>
+<section class="success-card container text-center bg-success-normal col-12 col-md-5 mt-md-7 p-6 mb-md-7">
+    <h2 class="mb-6"><i class="fa-regular fa-circle-check fa-sm" style="color: rgb(0, 133, 46);"></i>¡Cuenta creada con éxito!</h2>
+    <p class="text-neutral-hover m-0">Has completado el proceso de registro. Ya puedes acceder a la plataforma</p>
+</section> 
+<section class="register-card container text-center bg-neutral-light col-12 col-md-5 mt-md-7 p-6 mb-md-7">
+    <h3>Datos personales</h3>
+    <p><strong>Nombre:</strong>{{ registerData.personalData?.name }}</p>
+    <p><strong>Apellidos:</strong>{{ registerData.personalData?.surname }}</p>
+
+    <h3>Contacto</h3>
+    <p><strong>Email:</strong>{{ registerData.contactData?.email }}</p>
+    <p><strong>Teléfono:</strong>{{ registerData.contactData?.prefix }}{{ registerData.contactData?.phone }}</p>
+
+    <h3>Consentimientos</h3>
+    <p>Bases legales:{{ registerData.legalBases?.legalBases ? 'Sí' : 'No' }}</p>
+    <p>Política de privacidad:{{ registerData.legalBases?.privacyPolicy ? 'Sí' : 'No' }}</p>
+    
+</section>

@@ -1,4 +1,4 @@
 export interface PersonalData {
-    firstName: string;
-    lastName: string;
+    name: string;
+    surname: string;
 }
