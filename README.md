@@ -1,3 +1,10 @@
+## Funcionalidades implementadas
+
+- Registro multipaso
+- Validación mediante Reactive Forms
+- Persistencia temporal de datos entre pasos
+- Diseño responsive
+
 ## 1. Descripción del stack tecnológico
 
 ### Tecnologías principales
