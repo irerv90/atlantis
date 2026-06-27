@@ -1,1 +1,22 @@
-<p>legal-bases-step works!</p>
+<section class="register-card container d-flex flex-column gap-6 bg-neutral-light col-12 col-md-5 mt-md-6 p-6 mb-md-7">
+    <p class="font-caption fw-bold text-neutral-hover m-0">Paso {{ currentStep }} de 3</p>
+    <h2 class="m-0">Bases legales</h2>
+    <p class="text-neutral-hover m-0">Acepta los términos legales de la plataforma para completar el registro.</p>
+   
+    <div app-checkbox [form]="legalBasesForm" [control]="'legalBases'" [labelHTML]="'Acepto las <a href=&quot;/legalbases&quot;>bases legales</a>'" [description]="'Description in column'" [descriptionColumn]="true"></div>
+    @if (legalBasesForm.get('legalBases')?.touched && legalBasesForm.get('legalBases')?.invalid ) {
+    <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
+        <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
+        <span>Campo requerido</span>
+    </div>  
+    }
+    <div app-checkbox [form]="legalBasesForm" [control]="'privacyPolicy'" [labelHTML]="'Acepto la <a href=&quot;/privacypolicy&quot;>política de privacidad</a>'" [description]="'Description in column'" [descriptionColumn]="true"></div>
+    @if ( legalBasesForm.get('privacyPolicy')?.touched && legalBasesForm.get('privacyPolicy')?.invalid ) {
+    <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
+        <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
+        <span>Campo requerido</span>
+    </div>  
+    }
+    <div app-button [text]="'Completar registro'" [size]="'normal'" (click)="continue()"></div>
+    <div app-button [text]="'Volver atrás'" [size]="'normal'" [colorStyle]="'secondary'" (click)="previous()"></div>
+</section>

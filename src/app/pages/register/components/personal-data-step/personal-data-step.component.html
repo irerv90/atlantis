@@ -1,1 +1,21 @@
-<p>personal-data-step works!</p>
+<section class="register-card container d-flex flex-column gap-6 bg-neutral-light col-12 col-md-5 mt-md-6 p-6 mb-md-7">
+    <p class="font-caption fw-bold text-neutral-hover m-0">Paso {{ currentStep }} de 3</p>
+    <h2 class="m-0">Datos personales</h2>
+    <p class="text-neutral-hover m-0">Introduce tus datos de identificación. No te llevará más de un minuto</p>
+    <div app-input [form]="personalDataForm" [control]="'name'" [type]="'text'" [label]="'Nombre'"></div>
+    @if (personalDataForm.get('name')?.touched && personalDataForm.get('name')?.invalid ) {
+    <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
+        <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
+        <span>Campo requerido</span>
+    </div>  
+    }
+    <div app-input [form]="personalDataForm" [control]="'surname'" [type]="'text'" [label]="'Apellidos'"></div>
+    @if (personalDataForm.get('surname')?.touched && personalDataForm.get('surname')?.invalid ) {
+    <div class="font-caption d-flex align-items-start text-error-normal gap-1 mt-2">
+        <span class="material-symbols-outlined font-caption text-error-normal">cancel</span>
+        <span>Campo requerido</span>
+    </div>  
+    }
+    <div app-button [text]="'Continuar a contacto'" [size]="'normal'" (click)="continue()"></div>
+    <div app-button [text]="'Volver atrás'" [size]="'normal'" [colorStyle]="'secondary'" (click)="goBack()"></div>
+</section>

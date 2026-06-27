@@ -1,1 +1,11 @@
-<p>register works!</p>
+@if(currentStep === 1) {
+  <app-personal-data-step [currentStep]="currentStep" (next)="next()"/>
+}
+
+@if(currentStep === 2) {
+  <app-contact-data-step [currentStep]="currentStep" (next)="next()" (back)="previous()"/>
+}
+
+@if(currentStep === 3) {
+  <app-legal-bases-step [currentStep]="currentStep" (next)="next()" (back)="previous()"/>
+}
